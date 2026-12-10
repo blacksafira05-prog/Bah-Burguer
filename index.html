@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bah Burguer - Cardápio Digital</title>
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <nav class="barra-preta">
+        <a href="index.html" class="ativo">🏠 Início</a>
+        <a href="sobrenos.html">🏷️ Promoções</a>
+        <a href="carrinho.html">🛍️ Pedidos</a>
+        <a href="cadastro.html">👤 Entrar/Cadastrar</a>
+    </nav>
+
+    <header class="cabecalho-loja">
+        <div class="container-loja loja-flex">
+            <img src="img/logobahburguer.jpg" alt="Bah Burguer" class="loja-logo">
+            <div>
+                <h1 class="loja-nome">Bah Burguer</h1>
+                <div class="loja-detalhes">
+                    <span class="status-aberto">Aberto até às 23h30</span>
+                    <span>•</span>
+                    <span>📍 Gravataí - RS</span>
+                    <span>•</span>
+                    <a href="contato.html" class="link-info">Mais informações (Contato)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-loja layout-principal">
+        <div>
+            <div class="barra-busca">
+                <select class="select-cat">
+                    <option>Lista de categorias</option>
+                    <option>Burgers Artesanais</option>
+                    <option>Combos</option>
+                    <option>Bebidas</option>
+                </select>
+                <input type="text" class="input-busca" placeholder="🔍 Busque por um produto">
+            </div>
+
+            <div class="carrossel-box">
+                <div class="slide-item ativo">
+                    <img src="img/bahduplobacon.jpg" alt="Bah Duplo Bacon">
+                    <div class="slide-legenda">
+                        <h3>Bah Duplo Bacon — R$ 34,90</h3>
+                        <p>Dois hambúrgueres artesanais, queijo cheddar derretido e muito bacon crocante.</p>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <img src="img/bahsmashtriplo.jpg" alt="Combo Bah Smash Triplo">
+                    <div class="slide-legenda">
+                        <h3>Combo Bah Smash Triplo — R$ 42,90</h3>
+                        <p>Três smash burgers suculentos acompanhados de batata frita crocante.</p>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <img src="img/bahcheder.jpg" alt="Bah Cheddar Cremoso">
+                    <div class="slide-legenda">
+                        <h3>Bah Cheddar Cremoso — R$ 31,90</h3>
+                        <p>Carne na brasa coberta com creme de cheddar especial e bacon crocante.</p>
+                    </div>
+                </div>
+                <button class="btn-carrossel btn-prev" onclick="mudarSlide(-1)">&#10094;</button>
+                <button class="btn-carrossel btn-next" onclick="mudarSlide(1)">&#10095;</button>
+            </div>
+
+            <h2 class="titulo-secao">Destaques</h2>
+            <div class="grid-burgers">
+                <div class="card-burger">
+                    <img src="img/bahduplobacon.jpg" alt="Bah Duplo Bacon">
+                    <div class="card-burger-body">
+                        <span class="tag-pedido">MAIS PEDIDO</span>
+                        <h4>Bah Duplo Bacon</h4>
+                        <span class="preco">R$ 34,90</span>
+                    </div>
+                </div>
+                <div class="card-burger">
+                    <img src="img/bahsmashtriplo.jpg" alt="Combo Bah Smash Triplo">
+                    <div class="card-burger-body">
+                        <h4>Combo Bah Smash Triplo</h4>
+                        <span class="preco">R$ 42,90</span>
+                    </div>
+                </div>
+                <div class="card-burger">
+                    <img src="img/bahcheder.jpg" alt="Bah Cheddar Cremoso">
+                    <div class="card-burger-body">
+                        <h4>Bah Cheddar Cremoso</h4>
+                        <span class="preco">R$ 31,90</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside>
+            <div class="box-lateral">
+                <h4>🎁 Troque pontos por recompensas</h4>
+                <p>A cada R$ 1,00 em compras você ganha 1 ponto no Bah Burguer.</p>
+                <p>Novos clientes ganham <strong>50 pontos</strong> grátis!</p>
+            </div>
+            <div class="box-lateral">
+                <h4>🛵 Calcular taxa e tempo de entrega</h4>
+                <p style="color: #198754; font-weight: 600;">Entrega grátis em Gravataí a partir de R$ 100,00</p>
+            </div>
+            <div class="box-lateral">
+                <div class="sacola-header">
+                    <strong>Sua sacola</strong>
+                    <span style="font-size: 11px; color: #888;">LIMPAR</span>
+                </div>
+                <div class="sacola-item">
+                    <span>1x Bah Duplo Bacon</span>
+                    <strong>R$ 34,90</strong>
+                </div>
+                <div class="sacola-total">
+                    <span>Total</span>
+                    <span>R$ 34,90</span>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="rodape-bah">
+        <strong>Bah Burguer — Gravataí/RS</strong>
+        <span>&copy; 2026 Bah Burguer. Todos os direitos reservados.</span>
+    </footer>
+
+    <script>
+        let slideAtual = 0;
+        const slides = document.querySelectorAll('.slide-item');
+        function mostrarSlide(index) {
+            slides.forEach(s => s.classList.remove('ativo'));
+            slideAtual = (index + slides.length) % slides.length;
+            slides[slideAtual].classList.add('ativo');
+        }
+        function mudarSlide(direcao) {
+            mostrarSlide(slideAtual + direcao);
+        }
+        setInterval(() => { mudarSlide(1); }, 4000);
+    </script>
+</body>
+</html>
