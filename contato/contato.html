@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Bah Burguer</title>
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <nav class="barra-preta">
+        <a href="index.html">🏠 Início</a>
+        <a href="sobrenos.html">🍔 Sobre nós</a>
+        <a href="carrinho.html">🛍️ Pedidos (0)</a>
+        <a href="contato.html" class="ativo">📞 Contato</a>
+        <a href="cadastro.html">👤 Entrar/Cadastrar</a>
+    </nav>
+
+    <header class="cabecalho-loja">
+        <div class="container-loja loja-flex">
+            <img src="img/logobahburguer.jpg" alt="Logo Bah Burguer" class="loja-logo">
+            <div>
+                <h1 class="loja-nome">Bah Burguer</h1>
+                <div class="loja-detalhes">
+                    <span class="status-aberto">● Aberto até às 00h</span>
+                    <span>•</span>
+                    <span>📍 Rua José Loureiro, Centro - Gravataí/RS</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-loja" style="padding: 0 20px;">
+        <div class="banner-contato">
+            <img src="img/banner-contato.png" alt="Fale com a gente - Bah Burguer">
+        </div>
+
+        <section class="grid-contato-cards">
+            <div class="card-info">
+                <div class="icone">📍</div>
+                <h3>Endereço</h3>
+                <p>Rua José Loureiro<br>Centro, Gravataí/RS</p>
+            </div>
+            <div class="card-info">
+                <div class="icone">📱</div>
+                <h3>WhatsApp / Telefone</h3>
+                <p><a href="tel:+5551985076852" style="color: #198754; font-weight: bold;">(51) 98507-6852</a></p>
+            </div>
+            <div class="card-info">
+                <div class="icone">📧</div>
+                <h3>E-mail</h3>
+                <p>atendimento@bahburguer.com</p>
+            </div>
+            <div class="card-info">
+                <div class="icone">🕒</div>
+                <h3>Horários</h3>
+                <p>Ter a Sex: 11h às 00h<br>Sáb e Dom: 10h às 03h</p>
+            </div>
+        </section>
+
+        <section class="duas-colunas-contato">
+            <div class="box-lateral">
+                <h3 style="font-size: 18px; margin-bottom: 14px;">Envie sua mensagem</h3>
+                <form id="form-contato">
+                    <div class="campo-form">
+                        <label for="nome">Nome e sobrenome</label>
+                        <input type="text" id="nome" placeholder="Digite seu nome" required>
+                    </div>
+                    <div class="campo-form">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="seuemail@email.com" required>
+                    </div>
+                    <div class="campo-form">
+                        <label for="assunto">Assunto</label>
+                        <input type="text" id="assunto" placeholder="Ex: Dúvida sobre pedido" required>
+                    </div>
+                    <div class="campo-form">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" rows="4" placeholder="Como podemos ajudar?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-amarelo">Enviar mensagem</button>
+                </form>
+                <div id="aviso-contato" class="aviso-ok"></div>
+            </div>
+
+            <div>
+                <div class="box-lateral">
+                    <h3 style="font-size: 16px; margin-bottom: 10px;">Onde estamos</h3>
+                    <div style="border-radius: 10px; overflow: hidden; border: 1px solid #ddd;">
+                        <iframe
+                            src="https://google.com"
+                            width="100%"
+                            height="180"
+                            style="border:0; display:block;"
+                            title="Mapa Bah Burguer"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="box-lateral">
+                    <h3 style="font-size: 16px; margin-bottom: 10px;">Redes Sociais e Atendimento Rápido</h3>
+                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-social-link btn-whats">💬 Chamar no WhatsApp</a>
+                    <a href="#" class="btn-social-link btn-rede">📸 Instagram</a>
+                    <a href="#" class="btn-social-link btn-rede">👍 Facebook</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape-bah">
+        <strong>Bah Burguer — Gravataí/RS</strong>
+        <span>&copy; 2026 Bah Burguer. Todos os direitos reservados.</span>
+    </footer>
+
+    <script>
+        document.getElementById('form-contato').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const aviso = document.getElementById('aviso-contato');
+            aviso.textContent = `Bah, ${nome}! Recebemos sua mensagem e logo responderemos.`;
+            aviso.style.display = 'block';
+            this.reset();
+        });
+    </script>
+</body>
+</html>

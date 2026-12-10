@@ -45,29 +45,25 @@ body {
 }
 
 /* Cabeçalho da loja em Preto e Amarelo */
-.cabecalho-loja,
-.cabecalho {
+.cabecalho-loja {
     background-color: #141414;
     border-bottom: 3px solid #ffc107;
     padding: 22px 20px;
     color: #ffffff;
 }
 
-.container-loja,
-.container {
+.container-loja {
     max-width: 1180px;
     margin: 0 auto;
 }
 
-.loja-flex,
-.loja-box {
+.loja-flex {
     display: flex;
     align-items: center;
     gap: 18px;
 }
 
-.loja-logo,
-.logo {
+.loja-logo {
     width: 88px;
     height: 88px;
     border-radius: 14px;
@@ -75,16 +71,14 @@ body {
     border: 2px solid #ffc107;
 }
 
-.loja-nome,
-.nome-loja {
+.loja-nome {
     font-size: 26px;
     font-weight: 700;
     margin-bottom: 4px;
     color: #ffffff;
 }
 
-.loja-detalhes,
-.info-loja {
+.loja-detalhes {
     font-size: 13px;
     color: #cccccc;
     display: flex;
@@ -93,8 +87,7 @@ body {
     flex-wrap: wrap;
 }
 
-.status-aberto,
-.verde {
+.status-aberto {
     color: #ffc107;
     font-weight: 700;
 }
@@ -109,10 +102,10 @@ body {
     color: #ffc107;
 }
 
-/* Layout dividido (Página Inicial) */
+/* Layout dividido com largura fixa na lateral para não espremer o carrossel */
 .layout-principal {
     display: grid;
-    grid-template-columns: 2.2fr 1fr;
+    grid-template-columns: minmax(0, 2.2fr) 360px;
     gap: 24px;
     padding: 24px 20px;
 }
@@ -306,7 +299,7 @@ body {
     display: inline-block;
 }
 
-/* Coluna da Direita */
+/* Coluna da Direita e Mini-Cards da Sacola */
 .box-lateral {
     background: #ffffff;
     border: 1px solid #e0e0e0;
@@ -344,51 +337,59 @@ body {
     border-bottom: 1px solid #f0f0f0;
 }
 
+.peca-tambem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.mini-card {
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    padding: 6px;
+    text-align: center;
+    background: #fafafa;
+}
+
+.mini-card img {
+    width: 100%;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.mini-card span {
+    display: block;
+    font-size: 11px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mini-card strong {
+    font-size: 11px;
+    color: #111;
+}
+
+.resumo-linha {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+    margin-top: 6px;
+}
+
 .sacola-total {
     display: flex;
     justify-content: space-between;
     font-weight: bold;
     font-size: 15px;
-    margin-top: 12px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
     color: #0b0b0b;
-}
-
-/* Cards da página de Contato */
-.area-cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 30px;
-}
-
-@media (max-width: 768px) {
-    .area-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-.card {
-    background-color: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-top: 4px solid #ffc107;
-    border-radius: 12px;
-    padding: 24px 16px;
-    text-align: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-.card-icone {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.card h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
-    color: #0b0b0b;
-}
-
-.card p {
-    font-size: 14px;
-    color: #555;
 }
