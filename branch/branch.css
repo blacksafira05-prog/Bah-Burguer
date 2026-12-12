@@ -1,0 +1,27 @@
+
+@import url('./base.css');
+
+.branch-card {
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 28px #00000008;
+}
+
+.branch-card h2 {
+    font-weight: 900;
+}
+
+.branch-card p {
+    color: var(--muted);
+}
+
+.branch-map {
+    width: 100%;
+    height: 220px;
+    border: 0;
+    border-radius: 12px;
+    margin-top: 12px;
+    background: #f5f0e7;
+}

@@ -1,0 +1,54 @@
+
+@import url('./base.css');
+
+.about-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 35px;
+    align-items: center;
+}
+
+.about-image {
+    background: #f8f0df;
+    border-radius: 20px;
+    min-height: 300px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+}
+
+.about-copy h2 {
+    font-size: 2.2rem;
+    font-weight: 900;
+}
+
+.about-copy p,
+.value-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.value-card h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+@media (max-width: 767px) {
+
+    .about-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: 250px;
+    }
+
+}

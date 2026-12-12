@@ -1,161 +1,138 @@
+
+/* CONFIGURAÇÕES GERAIS */
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    box-sizing: border-box;
 }
 
 body {
-    background-color: #f4f4f4;
-    color: #111;
-}
-
-/* Barra preta superior */
-.barra-preta {
-    background-color: #0b0b0b;
-    padding: 14px 20px;
-    display: flex;
-    justify-content: center;
-    gap: 45px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid #222;
-}
-
-.barra-preta a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 14px;
-    padding: 8px 16px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: 0.2s;
-}
-
-.barra-preta a:hover {
-    background-color: #222;
-    color: #ffc107;
-}
-
-.barra-preta a.ativo {
-    background-color: #ffc107;
-    color: #0b0b0b;
-    font-weight: bold;
-}
-
-/* Cabeçalho da loja em Preto e Amarelo */
-.cabecalho-loja {
-    background-color: #141414;
-    border-bottom: 3px solid #ffc107;
-    padding: 22px 20px;
-    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f5;
+    color: #222;
 }
 
 .container-loja {
-    max-width: 1180px;
-    margin: 0 auto;
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* MENU */
+.barra-preta {
+    background: #151515;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+.barra-preta a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.barra-preta a:hover,
+.barra-preta a.ativo {
+    color: #f5b400;
+}
+
+/* CABEÇALHO DA LOJA */
+.cabecalho-loja {
+    background: white;
+    padding: 25px 0;
+    border-bottom: 1px solid #ddd;
 }
 
 .loja-flex {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 25px;
 }
 
 .loja-logo {
-    width: 88px;
-    height: 88px;
-    border-radius: 14px;
-    object-fit: cover;
-    border: 2px solid #ffc107;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #111;
 }
 
 .loja-nome {
-    font-size: 26px;
-    font-weight: 700;
-    margin-bottom: 4px;
-    color: #ffffff;
+    font-size: 35px;
+    font-weight: 900;
+    color: #a51e1e;
+    margin-bottom: 10px;
 }
 
 .loja-detalhes {
-    font-size: 13px;
-    color: #cccccc;
     display: flex;
-    gap: 8px;
     align-items: center;
     flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    color: #666;
 }
 
 .status-aberto {
-    color: #ffc107;
-    font-weight: 700;
+    color: #198754;
+    font-weight: bold;
 }
 
 .link-info {
-    color: #ffffff;
-    text-decoration: underline;
-    font-weight: 500;
+    color: #a51e1e;
+    text-decoration: none;
 }
 
-.link-info:hover {
-    color: #ffc107;
-}
-
-/* Layout dividido com largura fixa na lateral para não espremer o carrossel */
+/* ESTRUTURA PRINCIPAL */
 .layout-principal {
     display: grid;
-    grid-template-columns: minmax(0, 2.2fr) 360px;
-    gap: 24px;
-    padding: 24px 20px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 30px;
+    padding-top: 30px;
+    padding-bottom: 45px;
 }
 
-@media (max-width: 900px) {
-    .layout-principal {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Barra de busca */
+/* BUSCA */
 .barra-busca {
     display: flex;
-    justify-content: space-between;
     gap: 12px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
+    margin-bottom: 25px;
 }
 
 .select-cat,
 .input-busca {
-    background: #ffffff;
-    border: 1px solid #d4d4d4;
+    padding: 13px;
+    border: 1px solid #ddd;
     border-radius: 8px;
-    padding: 10px 14px;
+    background: white;
     font-size: 14px;
-    color: #111;
 }
 
-.select-cat:focus,
-.input-busca:focus {
-    outline: none;
-    border-color: #ffc107;
+.select-cat {
+    width: 220px;
 }
 
 .input-busca {
     flex: 1;
-    min-width: 220px;
+    min-width: 0;
 }
 
-/* Carrossel */
+/* CARROSSEL */
 .carrossel-box {
     position: relative;
-    border-radius: 14px;
+    width: 100%;
+    height: 350px;
     overflow: hidden;
-    margin-bottom: 28px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    background-color: #0b0b0b;
-    height: 310px;
-    border: 2px solid #0b0b0b;
+    border-radius: 15px;
+    background: #171717;
+    margin-bottom: 35px;
 }
 
 .slide-item {
@@ -173,223 +150,237 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .slide-legenda {
     position: absolute;
-    bottom: 16px;
-    left: 20px;
-    right: 20px;
-    background: rgba(11, 11, 11, 0.85);
-    border-left: 4px solid #ffc107;
-    color: #ffffff;
-    padding: 12px 18px;
-    border-radius: 8px;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    color: white;
+    background: linear-gradient(transparent, #000000e8);
 }
 
 .slide-legenda h3 {
-    font-size: 18px;
-    margin-bottom: 4px;
-    color: #ffc107;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 
 .slide-legenda p {
-    font-size: 13px;
-    color: #f0f0f0;
+    font-size: 14px;
 }
 
 .btn-carrossel {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: #ffc107;
-    color: #0b0b0b;
-    font-weight: bold;
     border: none;
-    width: 38px;
-    height: 38px;
     border-radius: 50%;
-    font-size: 18px;
+    width: 42px;
+    height: 42px;
+    background: #ffffffdd;
+    color: #222;
+    font-size: 20px;
     cursor: pointer;
     z-index: 2;
 }
 
-.btn-carrossel:hover {
-    background: #e0a800;
-}
-
 .btn-prev {
-    left: 12px;
+    left: 15px;
 }
 
 .btn-next {
-    right: 12px;
+    right: 15px;
 }
 
-/* Destaques */
+/* TÍTULO DA SEÇÃO */
 .titulo-secao {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: #0b0b0b;
-    border-left: 4px solid #ffc107;
-    padding-left: 10px;
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 20px;
 }
 
+/* PRODUTOS */
 .grid-burgers {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-}
-
-@media (max-width: 650px) {
-    .grid-burgers {
-        grid-template-columns: 1fr;
-    }
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .card-burger {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
+    background: white;
+    border-radius: 13px;
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s, border-color 0.2s;
+    box-shadow: 0 5px 18px #00000012;
+    transition: .3s;
 }
 
 .card-burger:hover {
-    transform: translateY(-3px);
-    border-color: #ffc107;
+    transform: translateY(-5px);
+    box-shadow: 0 9px 25px #00000020;
 }
 
 .card-burger img {
     width: 100%;
-    height: 160px;
+    height: 180px;
     object-fit: cover;
+    display: block;
 }
 
 .card-burger-body {
-    padding: 14px;
-}
-
-.tag-pedido {
-    background: #ffc107;
-    color: #0b0b0b;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 4px;
-    display: inline-block;
-    margin-bottom: 6px;
+    padding: 17px;
 }
 
 .card-burger h4 {
-    font-size: 15px;
-    margin-bottom: 6px;
-    color: #111;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.tag-pedido {
+    display: inline-block;
+    background: #a51e1e;
+    color: white;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
 }
 
 .preco {
-    font-size: 16px;
-    font-weight: 800;
-    color: #0b0b0b;
-    background-color: #fff3cd;
-    padding: 2px 8px;
-    border-radius: 6px;
-    display: inline-block;
+    display: block;
+    color: #a51e1e;
+    font-size: 19px;
+    font-weight: 900;
+    margin-top: 10px;
 }
 
-/* Coluna da Direita e Mini-Cards da Sacola */
+/* ÁREA LATERAL */
 .box-lateral {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
+    background: white;
+    padding: 20px;
     border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px #0000000c;
 }
 
 .box-lateral h4 {
-    font-size: 14px;
-    margin-bottom: 6px;
-    color: #0b0b0b;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 12px;
 }
 
 .box-lateral p {
-    font-size: 12px;
-    color: #555;
-    margin-bottom: 6px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
 }
 
 .sacola-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid #ffc107;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
 }
 
-.sacola-item {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    padding: 8px 0;
-    border-bottom: 1px solid #f0f0f0;
-}
-
-.peca-tambem-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 12px 0;
-}
-
-.mini-card {
-    border: 1px solid #eaeaea;
-    border-radius: 8px;
-    padding: 6px;
-    text-align: center;
-    background: #fafafa;
-}
-
-.mini-card img {
-    width: 100%;
-    height: 55px;
-    object-fit: cover;
-    border-radius: 6px;
-    margin-bottom: 4px;
-    display: block;
-}
-
-.mini-card span {
-    display: block;
-    font-size: 11px;
-    color: #333;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.mini-card strong {
-    font-size: 11px;
-    color: #111;
-}
-
-.resumo-linha {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #666;
-    margin-top: 6px;
-}
-
+.sacola-item,
 .sacola-total {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.sacola-total {
+    font-size: 16px;
     font-weight: bold;
-    font-size: 15px;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid #eee;
-    color: #0b0b0b;
+    border-bottom: none;
+    padding-top: 18px;
+}
+
+/* RODAPÉ */
+.rodape-bah {
+    background: #151515;
+    color: white;
+    padding: 25px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    .layout-principal {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-burgers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .barra-preta {
+        gap: 15px;
+    }
+
+    .loja-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .loja-logo {
+        width: 130px;
+        height: 130px;
+    }
+
+    .loja-nome {
+        font-size: 28px;
+    }
+
+    .loja-detalhes {
+        justify-content: center;
+    }
+
+    .barra-busca {
+        flex-direction: column;
+    }
+
+    .select-cat {
+        width: 100%;
+    }
+
+    .carrossel-box {
+        height: 270px;
+    }
+
+    .slide-legenda {
+        padding: 15px;
+    }
+
+    .slide-legenda h3 {
+        font-size: 17px;
+    }
+
+    .slide-legenda p {
+        font-size: 12px;
+    }
+
+    .grid-burgers {
+        grid-template-columns: 1fr;
+    }
+
+    .rodape-bah {
+        flex-direction: column;
+        text-align: center;
+    }
 }
