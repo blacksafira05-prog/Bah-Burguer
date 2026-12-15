@@ -1,4 +1,4 @@
-cat << 'EOF' > README.md
+
 # 🍔 Bah Burguer
 
 Este não é apenas um site, e sim um protótipo completo de cardápio digital e delivery que pode ser configurado para qualquer hamburgueria ou comércio gastronômico que queira vender online.
