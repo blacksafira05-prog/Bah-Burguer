@@ -1,0 +1,32 @@
+
+@import url('./base.css');
+
+.menu-tools {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+}
+
+.category-heading {
+    font-size: 1.35rem;
+    font-weight: 900;
+    margin: 28px 0 15px;
+}
+
+.product-description {
+    color: var(--muted);
+    min-height: 44px;
+    font-size: .92rem;
+}
+
+.product-card .btn {
+    width: 100%;
+}
+
+@media (max-width: 575px) {
+
+    .menu-tools {
+        grid-template-columns: 1fr;
+    }
+
+}

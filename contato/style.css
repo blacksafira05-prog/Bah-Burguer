@@ -1,0 +1,18 @@
+
+@import url('./base.css');
+
+.info-panel {
+    background: #211f1b;
+    color: white;
+    padding: 34px;
+}
+
+.info-panel p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+.info-panel h2 {
+    font-weight: 900;
+    margin-bottom: 18px;
+}
