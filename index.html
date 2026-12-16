@@ -3,129 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bah Burguer - Cardápio Digital</title>
+    <title>Bah Burguer — Cardápio Digital</title>
     <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
     <nav class="barra-preta">
         <a href="index.html" class="ativo">🏠 Início</a>
-        <a href="sobrenos.html">🏷️ Promoções</a>
-        <a href="carrinho.html">🛍️ Pedidos</a>
-        <a href="cadastro.html">👤 Entrar/Cadastrar</a>
+        <button type="button" class="nav-btn" onclick="filtrarCategoria('Promoções')">🏷️ Promoções</button>
+        <button type="button" class="nav-btn" onclick="abrirModal('modal-pedidos')">🛵 Pedidos <span id="badge-pedidos"></span></button>
+        <button type="button" class="nav-btn" onclick="abrirModal('modal-conta')" id="btn-conta-nav">👤 Entrar/Cadastrar</button>
     </nav>
 
     <header class="cabecalho-loja">
         <div class="container-loja loja-flex">
-            <img src="img/logobahburguer.jpg" alt="Bah Burguer" class="loja-logo">
+            <img src="img/logobahburguer.jpg" alt="Bah Burguer" class="loja-logo" onerror="this.src='img/bahduplobacon.jpg'">
             <div>
                 <h1 class="loja-nome">Bah Burguer</h1>
                 <div class="loja-detalhes">
-                    <span class="status-aberto">Aberto até às 23h30</span>
+                    <span class="status-aberto">Aberto • Até às 23h30</span>
                     <span>•</span>
                     <span>📍 Gravataí - RS</span>
                     <span>•</span>
-                    <a href="contato.html" class="link-info">Mais informações (Contato)</a>
+                    <a href="./contato/contato.html" class="link-info">Mais informações / Contato</a>
+                    <span>•</span>
+                    <a href="./sobrenos/sobrenos.html" class="link-info">Sobre nós</a>
                 </div>
-            </div>
-        </div>
     </header>
 
     <main class="container-loja layout-principal">
         <div>
             <div class="barra-busca">
-                <select class="select-cat">
-                    <option>Lista de categorias</option>
-                    <option>Burgers Artesanais</option>
-                    <option>Combos</option>
-                    <option>Bebidas</option>
+                <select class="select-cat" id="select-categoria" onchange="filtrarCategoria(this.value)">
+                    <option value="">Todas as categorias</option>
+                    <option value="Promoções">Promoções</option>
+                    <option value="Burgers Artesanais">Burgers Artesanais</option>
+                    <option value="Lanches de Frango">Lanches de Frango</option>
+                    <option value="Combos">Combos</option>
+                    <option value="Batatas">Batatas</option>
+                    <option value="Sobremesas">Sobremesas</option>
+                    <option value="Bebidas">Bebidas</option>
                 </select>
-                <input type="text" class="input-busca" placeholder="🔍 Busque por um produto">
+                <input type="text" class="input-busca" id="input-busca" oninput="renderizarProdutos()" placeholder="🔍 Busque por um produto...">
             </div>
 
             <div class="carrossel-box">
                 <div class="slide-item ativo">
                     <img src="img/bahduplobacon.jpg" alt="Bah Duplo Bacon">
                     <div class="slide-legenda">
+                        <span class="badge-banner">DESTAQUE DA CASA</span>
                         <h3>Bah Duplo Bacon — R$ 34,90</h3>
-                        <p>Dois hambúrgueres artesanais, queijo cheddar derretido e muito bacon crocante.</p>
+                        <p>Dois burgers artesanais na brasa, cheddar cremoso e bacon crocante no pão brioche.</p>
                     </div>
                 </div>
                 <div class="slide-item">
                     <img src="img/bahsmashtriplo.jpg" alt="Combo Bah Smash Triplo">
                     <div class="slide-legenda">
+                        <span class="badge-banner">COMBO COMPLETO</span>
                         <h3>Combo Bah Smash Triplo — R$ 42,90</h3>
-                        <p>Três smash burgers suculentos acompanhados de batata frita crocante.</p>
+                        <p>Três smash burgers suculentos acompanhados de porção de batata frita crocante.</p>
                     </div>
                 </div>
                 <div class="slide-item">
                     <img src="img/bahcheder.jpg" alt="Bah Cheddar Cremoso">
                     <div class="slide-legenda">
+                        <span class="badge-banner">CLÁSSICO</span>
                         <h3>Bah Cheddar Cremoso — R$ 31,90</h3>
-                        <p>Carne na brasa coberta com creme de cheddar especial e bacon crocante.</p>
+                        <p>Carne selada na chapa com creme de cheddar especial e bacon em cubos.</p>
                     </div>
                 </div>
-                <button class="btn-carrossel btn-prev" onclick="mudarSlide(-1)">&#10094;</button>
-                <button class="btn-carrossel btn-next" onclick="mudarSlide(1)">&#10095;</button>
+                <button type="button" class="btn-carrossel btn-prev" onclick="mudarSlide(-1)" aria-label="Slide anterior">&#10094;</button>
+                <button type="button" class="btn-carrossel btn-next" onclick="mudarSlide(1)" aria-label="Próximo slide">&#10095;</button>
             </div>
 
-            <h2 class="titulo-secao">Destaques</h2>
-            <div class="grid-burgers">
-                <div class="card-burger">
-                    <img src="img/bahduplobacon.jpg" alt="Bah Duplo Bacon">
-                    <div class="card-burger-body">
-                        <span class="tag-pedido">MAIS PEDIDO</span>
-                        <h4>Bah Duplo Bacon</h4>
-                        <span class="preco">R$ 34,90</span>
-                    </div>
-                </div>
-                <div class="card-burger">
-                    <img src="img/bahsmashtriplo.jpg" alt="Combo Bah Smash Triplo">
-                    <div class="card-burger-body">
-                        <h4>Combo Bah Smash Triplo</h4>
-                        <span class="preco">R$ 42,90</span>
-                    </div>
-                </div>
-                <div class="card-burger">
-                    <img src="img/bahcheder.jpg" alt="Bah Cheddar Cremoso">
-                    <div class="card-burger-body">
-                        <h4>Bah Cheddar Cremoso</h4>
-                        <span class="preco">R$ 31,90</span>
-                    </div>
-                </div>
-            </div>
+            <h2 class="titulo-secao" id="titulo-produtos">Destaques</h2>
+            <div class="grid-burgers" id="grid-produtos"></div>
         </div>
 
-        <aside>
+        <aside class="coluna-lateral" id="coluna-lateral">
+            <div class="box-lateral aba-motoboy" id="painel-motoboy" style="display: none;">
+                <h4>🛵 Entrega em andamento</h4>
+                <p id="motoboy-info" class="texto-pequeno"></p>
+                <div class="steps-ifood" id="steps-motoboy"></div>
+            </div>
+
             <div class="box-lateral">
                 <h4>🎁 Troque pontos por recompensas</h4>
                 <p>A cada R$ 1,00 em compras você ganha 1 ponto no Bah Burguer.</p>
-                <p>Novos clientes ganham <strong>50 pontos</strong> grátis!</p>
+                <p class="pontos-destaque">Seus pontos: <strong id="pontos-cliente">50 pontos</strong></p>
             </div>
+
             <div class="box-lateral">
                 <h4>🛵 Calcular taxa e tempo de entrega</h4>
-                <p style="color: #198754; font-weight: 600;">Entrega grátis em Gravataí a partir de R$ 100,00</p>
-            </div>
-            <div class="box-lateral">
-                <div class="sacola-header">
-                    <strong>Sua sacola</strong>
-                    <span style="font-size: 11px; color: #888;">LIMPAR</span>
+                <div class="campo-form campo-entrega">
+                    <select id="select-bairro-entrega" onchange="selecionarBairroLista(this.value)">
+                        <option value="">Selecione um bairro em Gravataí...</option>
+                        <option value="Centro">Centro (R$ 6,00)</option>
+                        <option value="Morada do Vale">Morada do Vale (R$ 7,00)</option>
+                        <option value="Parque dos Anjos">Parque dos Anjos (R$ 7,50)</option>
+                        <option value="Itacolomi">Itacolomi (R$ 8,00)</option>
+                        <option value="Santa Úrsula">Santa Úrsula (R$ 8,50)</option>
+                        <option value="Barnabé">Barnabé (R$ 7,00)</option>
+                    </select>
                 </div>
-                <div class="sacola-item">
-                    <span>1x Bah Duplo Bacon</span>
-                    <strong>R$ 34,90</strong>
+                <div class="campo-form campo-entrega">
+                    <input type="text" id="bairro-entrega" oninput="atualizarFreteBairro(); renderizarSacola();" placeholder="Ou digite seu bairro em Gravataí">
+                </div>
+                <p id="info-frete" class="texto-frete">
+                    Taxa padrão R$ 7,00 • Grátis a partir de R$ 100,00 (~30-45 min)
+                </p>
+            </div>
+
+            <div class="box-lateral sacola-box" id="sacola-lateral">
+                <div class="sacola-header">
+                    <strong>Sua sacola (<span id="qtd-total-sacola">0</span>)</strong>
+                    <button type="button" class="btn-limpar" onclick="limparSacola()">LIMPAR</button>
+                </div>
+
+                <div id="itens-sacola"></div>
+
+                <div class="peça-tambem-box" id="peça-tambem">
+                    <div class="peça-tambem-topo">
+                        <span>Peça também</span>
+                        <small>Adição rápida</small>
+                    </div>
+                    <div class="peça-tambem-lista" id="lista-peça-tambem"></div>
+                </div>
+
+                <div class="sacola-linha">
+                    <span>Subtotal</span>
+                    <strong id="valor-subtotal-sacola">R$ 0,00</strong>
+                </div>
+                <div class="sacola-linha">
+                    <span>Taxa de entrega</span>
+                    <strong id="valor-frete">R$ 7,00</strong>
                 </div>
                 <div class="sacola-total">
                     <span>Total</span>
-                    <span>R$ 34,90</span>
+                    <span id="valor-total-sacola">R$ 0,00</span>
                 </div>
+
+                <button type="button" class="btn-finalizar" id="btn-finalizar-compra" onclick="abrirCheckout()">
+                    Finalizar compra
+                </button>
             </div>
         </aside>
     </main>
 
+    <!-- Modal Detalhes do Produto -->
+    <div class="modal-backdrop-custom" id="modal-produto" onclick="fecharPorBackdrop(event, 'modal-produto')">
+        <div class="modal-box modal-detalhe-produto">
+            <div class="modal-header-custom">
+                <h3>Detalhes do produto</h3>
+                <button type="button" onclick="fecharModal('modal-produto')" aria-label="Fechar">&times;</button>
+            </div>
+
+            <div class="detalhe-layout">
+                <div class="detalhe-imagem-wrap">
+                    <img id="detalhe-img" src="" alt="" onerror="this.src='img/logobahburguer.jpg'">
+                </div>
+
+                <div class="detalhe-info">
+                    <span class="tag-pedido" id="detalhe-tag" style="display: none;"></span>
+                    <h4 id="detalhe-nome"></h4>
+                    <p class="detalhe-desc" id="detalhe-desc"></p>
+                    <p class="detalhe-ingredientes" id="detalhe-ingredientes"></p>
+
+                    <div class="detalhe-preco-linha">
+                        <span class="preco-modal" id="detalhe-preco-base"></span>
+                        <span class="preco-antigo" id="detalhe-preco-antigo" style="display: none;"></span>
+                    </div>
+
+                    <div class="opcoes-adicionais">
+                        <div class="opcoes-header">
+                            <strong>Turbine seu pedido</strong>
+                            <span>Opcional</span>
+                        </div>
+                        <div id="lista-adicionais"></div>
+                    </div>
+
+                    <div class="campo-form campo-obs">
+                        <label for="detalhe-obs">Observações do lanche</label>
+                        <input type="text" id="detalhe-obs" placeholder="Ex: ponto da carne ao ponto, sem cebola...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="detalhe-rodape-acao">
+                <div class="qtd-modal-box">
+                    <button type="button" onclick="alterarQtdModal(-1)">-</button>
+                    <span id="detalhe-qtd">1</span>
+                    <button type="button" onclick="alterarQtdModal(1)">+</button>
+                </div>
+
+                <button type="button" class="btn-adicionar-dark" id="btn-confirmar-detalhe" onclick="confirmarItemModal()">
+                    <span>Adicionar</span>
+                    <strong id="detalhe-total-btn">R$ 0,00</strong>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Finalizar Pedido + QR Code PIX -->
+    <div class="modal-backdrop-custom" id="modal-checkout" onclick="fecharPorBackdrop(event, 'modal-checkout')">
+        <div class="modal-box">
+            <div class="modal-header-custom">
+                <h3>Finalizar pedido</h3>
+                <button type="button" onclick="fecharModal('modal-checkout')" aria-label="Fechar">&times;</button>
+            </div>
+
+            <form id="form-checkout" onsubmit="confirmarPedido(event)">
+                <div class="campo-form">
+                    <label for="pedido-nome">Seu nome</label>
+                    <input type="text" id="pedido-nome" required placeholder="Ex: Marley">
+                </div>
+                <div class="campo-form">
+                    <label for="pedido-endereco">Endereço de entrega (Gravataí/RS)</label>
+                    <input type="text" id="pedido-endereco" required placeholder="Rua, número e bairro">
+                </div>
+                <div class="campo-form">
+                    <label for="pedido-pagamento">Forma de pagamento</label>
+                    <select id="pedido-pagamento">
+                        <option value="PIX">PIX</option>
+                        <option value="Cartão na entrega">Cartão na entrega</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                    </select>
+                </div>
+                <p class="total-modal">Total a pagar: <span id="checkout-total">R$ 0,00</span></p>
+                <button type="submit" class="btn-finalizar">Confirmar pedido e chamar motoboy</button>
+            </form>
+
+            <div id="etapa-pix-box" class="pix-box" style="display: none;">
+                <div class="pix-topo">
+                    <span class="pix-badge">AGUARDANDO PAGAMENTO PIX</span>
+                    <strong id="pix-valor-texto">R$ 0,00</strong>
+                </div>
+                <p class="pix-instrucao">Escaneie o QR Code abaixo ou copie o código PIX para concluir o pedido:</p>
+                <div class="pix-qr-area">
+                    <canvas id="pix-qrcode-canvas" width="180" height="180" aria-label="QR Code PIX"></canvas>
+                </div>
+                <div class="pix-copia-cola">
+                    <input type="text" id="pix-codigo-input" readonly>
+                    <button type="button" class="btn-copiar-pix" id="btn-copiar-pix" onclick="copiarCodigoPix()">Copiar</button>
+                </div>
+                <div id="pix-confirmado-msg" class="pix-confirmado-banner" style="display: none;">
+                    ✓ Pagamento confirmado! Preparando pedido e chamando o motoboy...
+                </div>
+                <div class="pix-acoes">
+                    <button type="button" class="btn-voltar-checkout" onclick="voltarParaDadosCheckout()">Voltar</button>
+                    <button type="button" class="btn-confirmar-pix" id="btn-confirmar-pix" onclick="concluirPagamentoPix()">
+                        Confirmar pagamento PIX
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pedidos -->
+    <div class="modal-backdrop-custom" id="modal-pedidos" onclick="fecharPorBackdrop(event, 'modal-pedidos')">
+        <div class="modal-box">
+            <div class="modal-header-custom">
+                <h3>🛵 Meus pedidos</h3>
+                <button type="button" onclick="fecharModal('modal-pedidos')" aria-label="Fechar">&times;</button>
+            </div>
+            <div id="lista-pedidos-modal"></div>
+        </div>
+    </div>
+
+    <!-- Modal Entrar / Cadastrar -->
+    <div class="modal-backdrop-custom" id="modal-conta" onclick="fecharPorBackdrop(event, 'modal-conta')">
+        <div class="modal-box">
+            <div class="modal-header-custom">
+                <h3>👤 Entrar ou Cadastrar</h3>
+                <button type="button" onclick="fecharModal('modal-conta')" aria-label="Fechar">&times;</button>
+            </div>
+            <form onsubmit="salvarCliente(event)">
+                <div class="campo-form">
+                    <label for="cliente-nome">Nome completo</label>
+                    <input type="text" id="cliente-nome" required placeholder="Seu nome">
+                </div>
+                <div class="campo-form">
+                    <label for="cliente-contato">E-mail ou telefone</label>
+                    <input type="text" id="cliente-contato" required placeholder="email@exemplo.com ou (51) 99999-9999">
+                </div>
+                <button type="submit" class="btn-finalizar">Entrar / Cadastrar (+50 pts)</button>
+            </form>
+        </div>
+    </div>
+
     <footer class="rodape-bah">
         <strong>Bah Burguer — Gravataí/RS</strong>
-        <span>&copy; 2026 Bah Burguer. Todos os direitos reservados.</span>
+        <span>Desenvolvido por Marley Renan &amp; Rafael Romero &copy; 2026. Todos os direitos reservados.</span>
     </footer>
- <script src="script.js"</script>
+
+    <script src="js/home.js"></script>
 </body>
 </html>
