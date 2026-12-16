@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bah Burguer — Contato &amp; Mais Informações</title>
+  <link rel="stylesheet" href="contato.css" />
+</head>
+<body>
+  <header class="topo-bah">
+    <div class="topo-bah-inner">
+      <a class="marca-bah" href="../index.html">
+        <img
+          class="logo-topo"
+          src="../img/logobahburguer.jpg"
+          data-fallback="../img/bahduplobacon.jpg"
+          alt="Logo Bah Burguer"
+        />
+        <div>
+          <strong>Bah Burguer</strong>
+          <span>BAH BURGUER FAZ BEM</span>
+        </div>
+      </a>
+
+      <nav class="nav-bah" aria-label="Navegação principal">
+        <a class="link-nav-bah" href="../index.html">🏠 Início</a>
+        <a class="link-nav-bah" href="../sobrenos/sobrenos.html">📖 Sobre nós</a>
+        <a class="link-nav-bah ativo" href="contato.html">💬 Contato</a>
+        <a class="link-nav-bah link-nav-destaque" href="../index.html">🍔 Cardápio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-bah">
+    <section class="hero-bah">
+      <div>
+        <span class="slogan-pill">🍔 BAH BURGUER FAZ BEM • INSPIRADO NO BAH CITY</span>
+        <h1>Fale com a gente &amp; <span>Mais informações</span></h1>
+        <p>
+          Precisa falar com a loja sobre o seu pedido, tele-entrega em Gravataí/RS,
+          pagamento via PIX ou mandar uma sugestão? Chama direto no WhatsApp ou preenche o formulário.
+        </p>
+      </div>
+
+      <!-- Substitua 5551999999999 pelo número oficial do WhatsApp da loja -->
+      <a
+        class="btn-whats"
+        href="https://wa.me/5551999999999?text=Ol%C3%A1%20Bah%20Burguer!%20BAH%20BURGUER%20FAZ%20BEM!%20Gostaria%20de%20falar%20com%20a%20equipe."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        💬 WhatsApp da Loja
+      </a>
+    </section>
+
+    <section class="grid-contato">
+      <div class="box-info">
+        <h2>Canais de atendimento</h2>
+        <p class="descricao-box">
+          Atendimento rápido para clientes do Bah Burguer. <strong>BAH BURGUER FAZ BEM!</strong>
+        </p>
+
+        <div class="item-dado">
+          <strong>📍 Região de entrega</strong>
+          Gravataí — RS (taxas por bairro e frete grátis a partir de R$ 100,00 no cardápio)
+        </div>
+
+        <div class="item-dado">
+          <strong>🕒 Horário de funcionamento</strong>
+          Todos os dias • Aberto até às 23h30 (~30–45 min de entrega)
+        </div>
+
+        <div class="item-dado">
+          <strong>💳 Pagamentos e fidelidade</strong>
+          PIX com QR Code, Cartão na entrega e Dinheiro + programa de pontos
+        </div>
+
+        <a
+          class="btn-whats btn-whats-full"
+          href="https://wa.me/5551999999999?text=Ol%C3%A1%20Bah%20Burguer!%20Quero%20falar%20sobre%20meu%20pedido."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📲 Chamar no WhatsApp agora
+        </a>
+      </div>
+
+      <form class="box-form" id="form-contato-bah">
+        <h2>Envie sua mensagem</h2>
+
+        <div class="campo">
+          <label for="contato-nome">Nome completo *</label>
+          <input type="text" id="contato-nome" placeholder="Seu nome" required />
+        </div>
+
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="contato-email">E-mail *</label>
+            <input type="email" id="contato-email" placeholder="seuemail@exemplo.com" required />
+          </div>
+          <div class="campo">
+            <label for="contato-telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="contato-telefone" placeholder="(51) 99999-9999" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="contato-assunto">Assunto *</label>
+          <select id="contato-assunto" required>
+            <option value="">Selecione</option>
+            <option value="Pedido e Entrega">Pedido e Entrega</option>
+            <option value="Tele-entrega em Gravataí">Tele-entrega em Gravataí</option>
+            <option value="Sugestão ou Elogio">Sugestão ou Elogio</option>
+            <option value="Dúvida sobre o cardápio">Dúvida sobre o cardápio</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="contato-mensagem">Mensagem *</label>
+          <textarea id="contato-mensagem" placeholder="Escreva aqui o que você precisa..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar">Enviar mensagem</button>
+        <span class="aviso-campos">Os campos com * são obrigatórios.</span>
+        <div class="mensagem-sucesso" id="feedback-contato"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape-bah">
+    <strong>BAH BURGUER FAZ BEM</strong> — Gravataí/RS • Desenvolvido por Marley Renan &amp; Rafael Romero &copy; <span data-year>2026</span>
+  </footer>
+
+  <script src="contato.js"></script>
+</body>
+</html>
