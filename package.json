@@ -1,0 +1,24 @@
+{
+  "name": "bah-burguer-main",
+  "version": "1.0.0",
+  "description": "Este não é apenas um site, e sim um protótipo completo de cardápio digital e delivery que pode ser configurado para qualquer hamburgueria ou comércio gastronômico que queira vender online.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blacksafira05-prog/Bah-Burguer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/blacksafira05-prog/Bah-Burguer/issues"
+  },
+  "homepage": "https://github.com/blacksafira05-prog/Bah-Burguer#readme",
+  "devDependencies": {
+    "cypress": "^16.6.0"
+  }
+}
