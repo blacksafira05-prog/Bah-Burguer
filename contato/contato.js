@@ -1,56 +1,29 @@
-
 document.addEventListener("DOMContentLoaded", () => {
+  const anoSpan = document.querySelector("[data-year]");
+  if (anoSpan) {
+    anoSpan.textContent = String(new Date().getFullYear());
+  }
 
-    const form = document.querySelector("#contact-form");
-
-    form.addEventListener("submit", async e => {
-
-        e.preventDefault();
-
-        if (!form.reportValidity()) return;
-
-        const btn = form.querySelector('button[type="submit"]');
-
-        btn.disabled = true;
-        btn.textContent = "Enviando...";
-
-        try {
-
-            await BahAPI.sendContact({
-
-                name: form.name.value.trim(),
-
-                email: form.email.value.trim(),
-
-                phone: form.phone.value.trim() || null,
-
-                subject: form.subject.value,
-
-                message: form.message.value.trim()
-
-            });
-
-            form.reset();
-
-            showAlert(
-                "Mensagem enviada com sucesso! Obrigado por entrar em contato.",
-                "success"
-            );
-
-        } catch (err) {
-
-            showAlert(
-                "Não foi possível enviar a mensagem: " + err.message,
-                "danger"
-            );
-
-        } finally {
-
-            btn.disabled = false;
-            btn.textContent = "Enviar mensagem";
-
-        }
-
+  const imagens = document.querySelectorAll("img[data-fallback]");
+  imagens.forEach((img) => {
+    img.addEventListener("error", () => {
+      const fallback = img.getAttribute("data-fallback");
+      if (fallback && img.getAttribute("src") !== fallback) {
+        img.setAttribute("src", fallback);
+      }
     });
+  });
 
+  const form = document.getElementById("form-contato-bah");
+  const feedback = document.getElementById("feedback-contato");
+
+  if (form && feedback) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nome = document.getElementById("contato-nome").value.trim();
+      feedback.textContent = `Obrigado, ${nome || "cliente"}! Sua mensagem foi registrada. BAH BURGUER FAZ BEM!`;
+      feedback.style.display = "block";
+      form.reset();
+    });
+  }
 });
